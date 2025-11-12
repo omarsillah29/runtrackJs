@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css"
+    />
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+    <title>Document</title>
+  </head>
+
+  <body>
+    <header>
+      <nav class="blue darken-3">
+        <div class="nav-wrapper container">
+          <a href="#" class="brand-logo">Logo</a>
+          <ul id="nav-mobile" class="right hide-on-med-and-down">
+            <li><a href="sass.html">Sass</a></li>
+            <li><a href="badges.html">Components</a></li>
+            <li><a href="collapsible.html">JavaScript</a></li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+    <section id="inscription" class="container" style="margin: 2rem 0">
+      <h4>Créer un compte</h4>
+      <form id="registerForm" action="#" method="post" novalidate>
+        <fieldset>
+          <legend>Civilité</legend>
+          <label>
+            <input name="civilite" type="radio" value="M." checked />
+            <span>M.</span>
+          </label>
+          <label>
+            <input name="civilite" type="radio" value="Mme" />
+            <span>Mme</span>
+          </label>
+          <label>
+            <input name="civilite" type="radio" value="Autre" />
+            <span>Autre</span>
+          </label>
+        </fieldset>
+
+        <div class="input-field">
+          <input id="prenom" name="prenom" type="text" required />
+          <label for="prenom">Prénom</label>
+        </div>
+
+        <div class="input-field">
+          <input id="nom" name="nom" type="text" required />
+          <label for="nom">Nom</label>
+        </div>
+
+        <div class="input-field">
+          <input id="adresse" name="adresse" type="text" required />
+          <label for="adresse">Adresse</label>
+        </div>
+
+        <div class="input-field">
+          <input id="email" name="email" type="email" required />
+          <label for="email">Adresse email</label>
+        </div>
+
+        <div class="input-field">
+          <input
+            id="password"
+            name="password"
+            type="password"
+            required
+            minlength="6"
+          />
+          <label for="password">Mot de passe</label>
+        </div>
+
+        <div class="input-field">
+          <input
+            id="password2"
+            name="password2"
+            type="password"
+            required
+            minlength="6"
+          />
+          <label for="password2">Confirmer le mot de passe</label>
+        </div>
+
+        <fieldset>
+          <legend>Passions (choisir au moins une)</legend>
+          <label>
+            <input type="checkbox" name="passions" value="informatique" />
+            <span>Informatique</span>
+          </label>
+          <label>
+            <input type="checkbox" name="passions" value="voyages" />
+            <span>Voyages</span>
+          </label>
+          <label>
+            <input type="checkbox" name="passions" value="sport" />
+            <span>Sport</span>
+          </label>
+          <label>
+            <input type="checkbox" name="passions" value="lecture" />
+            <span>Lecture</span>
+          </label>
+        </fieldset>
+
+        <p class="red-text" id="errorMsg" style="display: none"></p>
+
+        <button id="submitBtn" class="btn" type="submit">Valider</button>
+      </form>
+
+      <script>
+        (function () {
+          const form = document.getElementById("registerForm");
+          const pw1 = document.getElementById("password");
+          const pw2 = document.getElementById("password2");
+          const errorMsg = document.getElementById("errorMsg");
+
+          function showError(msg) {
+            errorMsg.textContent = msg;
+            errorMsg.style.display = msg ? "block" : "none";
+          }
+
+          form.addEventListener("submit", function (e) {
+            showError("");
+
+            if (!form.checkValidity()) {
+              showError(
+                "Veuillez remplir tous les champs requis correctement."
+              );
+              e.preventDefault();
+              return;
+            }
+
+            if (pw1.value !== pw2.value) {
+              showError("Les mots de passe ne correspondent pas.");
+              e.preventDefault();
+              pw1.focus();
+              return;
+            }
+
+            // vérifier qu'au moins une passion est cochée
+            const passions = form.querySelectorAll(
+              'input[name="passions"]:checked'
+            );
+            if (passions.length === 0) {
+              showError("Veuillez choisir au moins une passion.");
+              e.preventDefault();
+              return;
+            }
+
+            // Si on arrive ici, le formulaire est valide — pour l'exercice on empêche l'envoi réel
+            e.preventDefault();
+            alert("Formulaire valide — envoi simulé.");
+            form.reset();
+          });
+        })();
+      </script>
+    </section>
+
+    <footer class="page-footer">
+      <div class="container">
+        <div class="row">
+          <div class="col l6 s12">
+            <h5 class="white-text">Footer Content</h5>
+            <p class="grey-text text-lighten-4">
+              You can use rows and columns here to organize your footer content.
+            </p>
+          </div>
+          <div class="col l4 offset-l2 s12">
+            <h5 class="white-text">Links</h5>
+            <ul>
+              <li>
+                <a class="grey-text text-lighten-3" href="index.html"
+                  >Accueil</a
+                >
+              </li>
+              <li>
+                <a class="grey-text text-lighten-3" href="index.html"
+                  >Inscription</a
+                >
+              </li>
+              <li>
+                <a class="grey-text text-lighten-3" href="index.html"
+                  >Connexion</a
+                >
+              </li>
+              <li>
+                <a class="grey-text text-lighten-3" href="index.html"
+                  >Rechercher</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-copyright">
+        <div class="container">
+          © 2014 Copyright Text
+          <a class="grey-text text-lighten-4 right" href="#!">More Links</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
